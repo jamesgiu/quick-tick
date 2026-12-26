@@ -64,7 +64,7 @@ function DataLoader(): JSX.Element {
     const setLoading = useSetRecoilState<boolean>(dataLoadingAtom);
     const [forceRefresh, setForceRefresh] = useRecoilState<boolean>(forceRefreshAtom);
     const [pollCountdown, setPollCountdown] = useState<number>(DEFAULT_POLL_COUNTDOWN);
-    const requestId = useRef(0);
+    const requestNumber = useRef(0);
     const isMounted = useRef(false);
     const cachedTaskLists = useRef(taskListMap);
 
@@ -74,7 +74,7 @@ function DataLoader(): JSX.Element {
 
     const getTasks = useCallback(
         async (hideLoading = false): Promise<void> => {
-            const currentRequestId = ++requestId.current;
+            const currentRequestNumber = ++requestNumber.current;
             if (!hideLoading) {
                 setLoading(true);
             }
@@ -95,7 +95,7 @@ function DataLoader(): JSX.Element {
             try {
                 const taskLists = await getTaskLists();
                 const results = await Promise.allSettled(taskLists.map((list) => getTasksForList(list.id)));
-                if (currentRequestId !== requestId.current || !isMounted.current) {
+                if (currentRequestNumber !== requestNumber.current || !isMounted.current) {
                     return;
                 }
 
@@ -130,11 +130,11 @@ function DataLoader(): JSX.Element {
                 setTaskListMap(nextTaskListMap);
                 setTaskMap(nextTasksMap);
             } catch {
-                if (currentRequestId === requestId.current && isMounted.current) {
+                if (currentRequestNumber === requestNumber.current && isMounted.current) {
                     showNotification(genErrorNotificationProps("TaskLists"));
                 }
             } finally {
-                if (currentRequestId === requestId.current && isMounted.current) {
+                if (currentRequestNumber === requestNumber.current && isMounted.current) {
                     setLoading(false);
                 }
             }

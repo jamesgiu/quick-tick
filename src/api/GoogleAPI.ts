@@ -6,6 +6,7 @@ import {
     QuickTickCredential,
     TASK_API_ACTIONS,
     Task,
+    TaskList,
     TaskListIdTitle,
     TaskListResponse,
     TaskResponse,
@@ -34,7 +35,7 @@ export class GoogleAPI {
         onSuccess: (response: TaskListResponse) => void,
         onFailure: (error: string) => void
     ): void {
-        const taskLists: TaskListResponse["items"] = [];
+        const taskLists: TaskList[] = [];
         const fetchPage = (pageToken?: string): void => {
             axios(TASK_API_ACTIONS.TASK_URL + TASK_API_ACTIONS.TASKLISTS, {
                 headers: {
