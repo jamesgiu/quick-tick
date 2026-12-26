@@ -28,6 +28,17 @@ export const timersMapAtom = atom<string | undefined>({
     effects_UNSTABLE: [persistAtom],
 });
 
+export interface RunningTimer {
+    startedAt: number;
+    baseSeconds: number;
+}
+
+export const runningTimersAtom = atom<Record<string, RunningTimer>>({
+    key: "runningTimers",
+    default: {},
+    effects_UNSTABLE: [persistAtom],
+});
+
 export const tasksAtom = atom<Task[]>({
     key: "tasks",
     default: [] as Task[],
