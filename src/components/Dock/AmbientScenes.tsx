@@ -3,13 +3,14 @@ import { SkyWeather } from "./weatherScene";
 import "./AmbientScenes.css";
 
 const SCENES = ["Underwater", "Wildflower meadow", "Cat café"] as const;
+const WEATHER_LABELS: Record<SkyWeather, string> = { clear: "clear", cloudy: "cloudy", rain: "rainy", snow: "snowy" };
 
 type SceneProps = { day: boolean; weather: SkyWeather };
 
 function OutdoorSky({ day, weather }: SceneProps): JSX.Element {
     return <>
         <rect width="1200" height="400" fill={day ? "#9bc7ba" : "#283b50"} />
-        <circle cx="968" cy="70" r="37" fill={day ? "#f6d697" : "#e5e5ca"} opacity={weather === "clear" ? 0.9 : 0.45} />
+        <circle cx="850" cy="90" r="37" fill={day ? "#f6d697" : "#e5e5ca"} opacity={weather === "clear" ? 0.9 : 0.45} />
         {!day && <g fill="#f4e4b7" opacity=".8"><circle cx="100" cy="50" r="2"/><circle cx="265" cy="95" r="2"/><circle cx="405" cy="37" r="2"/><circle cx="750" cy="65" r="2"/><circle cx="1100" cy="116" r="2"/></g>}
         {weather !== "clear" && <g className="ambient-cloud" fill={day ? "#d8dfd1" : "#738593"} opacity=".8"><ellipse cx="310" cy="75" rx="130" ry="25"/><ellipse cx="285" cy="58" rx="65" ry="29"/><ellipse cx="700" cy="108" rx="150" ry="23"/><ellipse cx="660" cy="90" rx="70" ry="27"/></g>}
         {weather === "rain" && <rect className="ambient-rain" width="1200" height="400" fill="url(#ambient-rain-pattern)" />}
@@ -91,11 +92,11 @@ export default function AmbientScenes({ day, weather, weatherKnown }: SceneProps
         if (paused) return;
         const timer = window.setInterval(() => setScene((value) => (value + 1) % SCENES.length), 60000);
         return () => window.clearInterval(timer);
-    }, [paused]);
+    }, [paused, scene]);
 
     return <section className="ambient-panel" aria-label="Ambient scenes">
         <div className="ambient-header">
-            <div><div className="ambient-kicker">A LITTLE MOMENT OF CALM</div><h2>Somewhere to wander<span>.</span></h2><p>{weatherKnown ? `Inspired by your ${weather} ${day ? "day" : "night"}.` : "Inspired by your local time. Enable dock location for weather."}</p></div>
+            <div><div className="ambient-kicker">A LITTLE MOMENT OF CALM</div><h2>Somewhere to wander<span>.</span></h2><p>{weatherKnown ? `Inspired by your ${WEATHER_LABELS[weather]} ${day ? "day" : "night"}.` : "Inspired by your local time. Enable dock location for weather."}</p></div>
             <button type="button" className="ambient-pause" onClick={() => setPaused((value) => !value)} aria-pressed={paused}>{paused ? "Resume rotation" : "Pause rotation"}</button>
         </div>
         <div className="ambient-art" role="img" aria-label={`${SCENES[scene]}, ${day ? "daytime" : "nighttime"}${weatherKnown ? `, ${weather} weather` : ""}`}>
