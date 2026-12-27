@@ -1,0 +1,49 @@
+.ambient-panel { margin-top: 16px; padding: 26px; border: 1px solid #49635a; border-radius: 18px; background: #192b27ed; text-align: left; }
+.ambient-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.ambient-kicker { color: #86cbb2; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.ambient-header h2 { margin: 7px 0 0; color: #ecf5ef; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.05em; }
+.ambient-header h2 span { color: #8ad2b9; }
+.ambient-header p { margin: 5px 0 0; color: #a6bcb1; font-size: 12px; }
+.ambient-pause { padding: 8px 12px; border: 1px solid #4d7061; border-radius: 8px; background: #263f35; color: #d7eee2; font-size: 12px; cursor: pointer; }
+.ambient-pause:hover { background: #365747; }
+.ambient-art { position: relative; overflow: hidden; height: clamp(240px, 30vw, 400px); border: 1px solid #ffffff24; border-radius: 12px; background: #234943; }
+.ambient-art svg { display: block; width: 100%; height: 100%; }
+.ambient-art-label { position: absolute; bottom: 18px; left: 18px; padding: 10px 14px; border: 1px solid #ffffff33; border-radius: 9px; background: #122a28d9; color: #effaf2; }
+.ambient-art-label span, .ambient-art-label strong { display: block; }
+.ambient-art-label span { color: #a7d6bf; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.ambient-art-label strong { margin-top: 3px; font-size: 15px; }
+.ambient-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.ambient-tabs button { padding: 8px 13px; border: 1px solid #425f53; border-radius: 8px; background: transparent; color: #b7cfc2; font-size: 12px; cursor: pointer; }
+.ambient-tabs button span { margin-right: 4px; color: #83aa98; font-size: 10px; }
+.ambient-tabs button[aria-pressed="true"] { border-color: #9bd4b8; background: #365c4b; color: #effff5; }
+.ambient-tabs button:hover { background: #365144; }
+.ambient-cloud { animation: ambient-cloud 30s ease-in-out infinite alternate; }
+.ambient-rays { transform-origin: 50% 0; animation: ambient-rays 8s ease-in-out infinite alternate; }
+.ambient-rain { animation: ambient-rain 1s linear infinite; }
+.ambient-snow { animation: ambient-snow 8s linear infinite; }
+.ambient-fish { transform-box: view-box; transform: translate(var(--x), var(--y)) scale(var(--scale)); animation: ambient-fish var(--duration) ease-in-out var(--delay) infinite alternate; }
+.ambient-plants, .ambient-grass { transform-box: view-box; transform-origin: 50% 100%; animation: ambient-sway 4s ease-in-out infinite alternate; }
+.ambient-insect { transform-box: view-box; transform: translate(var(--x), var(--y)); animation: ambient-insect 7s ease-in-out var(--delay) infinite alternate; }
+.ambient-fireflies { filter: drop-shadow(0 0 5px #f4ff91); animation: ambient-fireflies 3s ease-in-out infinite alternate; }
+.ambient-steam { animation: ambient-steam 4s ease-in-out infinite; }
+.ambient-coffee { transform-box: fill-box; transform-origin: 50% 100%; animation: ambient-coffee 180s linear infinite; }
+.ambient-cat { transform-box: fill-box; transform-origin: 50% 100%; animation: ambient-cat 5s ease-in-out infinite alternate; }
+@keyframes ambient-cloud { to { transform: translateX(90px); } }
+@keyframes ambient-rays { to { opacity: .06; transform: skewX(4deg); } }
+@keyframes ambient-rain { to { transform: translate(-32px, 42px); } }
+@keyframes ambient-snow { to { transform: translate(55px, 48px); } }
+@keyframes ambient-fish { from { transform: translate(var(--x), var(--y)) scale(var(--scale)); } to { transform: translate(calc(var(--x) - 12%), calc(var(--y) + 5%)) scale(var(--scale)); } }
+@keyframes ambient-sway { to { transform: skewX(3deg); } }
+@keyframes ambient-insect { to { transform: translate(calc(var(--x) + 4%), calc(var(--y) - 6%)); } }
+@keyframes ambient-fireflies { from { opacity: .25; } to { opacity: 1; } }
+@keyframes ambient-steam { 0% { opacity: 0; transform: translateY(3px); } 50% { opacity: .7; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes ambient-coffee { to { transform: scale(.2); } }
+@keyframes ambient-cat { to { transform: scaleY(1.015); } }
+@media (max-width: 650px) {
+  .ambient-panel { padding: 18px; }
+  .ambient-art { height: 250px; }
+  .ambient-tabs button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-art * { animation: none !important; }
+}

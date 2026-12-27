@@ -9,8 +9,8 @@ import {
     IconClock,
     IconConfetti,
     IconExclamationMark,
-    IconExternalLink,
     IconInfoCircle,
+    IconLayoutDashboard,
     IconPlaylistAdd,
     IconTimeline,
     IconUrgent,
@@ -59,6 +59,11 @@ export const getNavbarLinks = (
 ): JSX.Element => {
     return (
         <Stack className={"navbar-link-stack"} align={"stretch"}>
+            <Link to={QuickTickPage.DOCK} onClick={onClickCallback}>
+                <Button leftIcon={<IconLayoutDashboard />} variant="subtle" size={mobile ? "xl" : "sm"}>
+                    Dock
+                </Button>
+            </Link>
             <Accordion className="nav-accordion" defaultValue={"my-tasks-filters"} chevron={null}>
                 <Accordion.Item value="my-tasks-filters">
                     <Accordion.Control>
@@ -158,20 +163,11 @@ export const getNavbarLinks = (
                     About
                 </Button>
             </Link>
-            <Button
-                leftIcon={<IconCalendar />}
-                variant="subtle"
-                size={mobile ? "xl" : "sm"}
-                onClick={(): void => {
-                    window.open(
-                        "https://calendar.google.com/calendar/",
-                        "_blank",
-                        "popup=true, width=1200, height=1200"
-                    );
-                }}
-            >
-                Calendar <IconExternalLink size={16} />
-            </Button>
+            <Link to={QuickTickPage.CALENDAR} onClick={onClickCallback}>
+                <Button leftIcon={<IconCalendar />} variant="subtle" size={mobile ? "xl" : "sm"}>
+                    Calendar
+                </Button>
+            </Link>
             <Link to={QuickTickPage.TIMECHARGING} onClick={onClickCallback}>
                 <Button leftIcon={<IconClock />} variant="subtle" size={mobile ? "xl" : "sm"}>
                     Timecharging

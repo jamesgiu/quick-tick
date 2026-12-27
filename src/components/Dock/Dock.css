@@ -1,0 +1,153 @@
+.dock-page {
+  position: relative;
+  isolation: isolate;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 38px 12px 70px;
+  color: #eaf3f0;
+}
+
+/* A decorative, non-interactive sky; dashboard content remains above every layer. */
+.dock-sky {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(160deg, #274f61 0%, #466a72 52%, #8a9382 100%);
+  transition: background 2s ease;
+}
+.dock-sky--night { background: linear-gradient(160deg, #101c34 0%, #243b55 56%, #46505c 100%); }
+.dock-sky--cloudy.dock-sky--day, .dock-sky--rain.dock-sky--day, .dock-sky--snow.dock-sky--day { background: linear-gradient(160deg, #354d5a, #65777a 68%, #8b9690); }
+.dock-sky-twilight, .dock-stars, .dock-clouds, .dock-precipitation, .dock-sky-shade { position: absolute; inset: 0; }
+.dock-sky-twilight { opacity: var(--dock-twilight); background: linear-gradient(165deg, #835e73, #c17a68 65%, #e6aa77); transition: opacity 10s linear; }
+.dock-celestial { position: absolute; width: clamp(62px, 8vw, 110px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); transition: left 2s linear, top 2s linear, background-color 10s linear; }
+.dock-celestial--sun { box-shadow: 0 0 60px 24px #ffc87a55, 0 0 140px 65px #ffbd6330; animation: dock-sun-glow 7s ease-in-out infinite alternate; }
+.dock-celestial--moon { width: clamp(48px, 6vw, 82px); background: #e5e9d9; box-shadow: 0 0 45px 10px #d5e6f34d, inset -12px -4px 0 #bac8cb; animation: dock-moon-glow 8s ease-in-out infinite alternate; }
+.dock-stars { opacity: 0; background-image: radial-gradient(2px 2px at 10% 18%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 27% 35%, #fff 60%, transparent), radial-gradient(2px 2px at 48% 12%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 68% 32%, #fff 60%, transparent), radial-gradient(2px 2px at 84% 14%, #fff 60%, transparent), radial-gradient(1px 1px at 91% 42%, #fff 60%, transparent); background-size: 450px 350px; }
+.dock-sky--night .dock-stars { opacity: 0.75; animation: dock-stars-twinkle 5s ease-in-out infinite alternate; }
+.dock-clouds { inset: -10% -30%; opacity: 0.25; background-repeat: repeat-x; background-size: 700px 260px; background-image: radial-gradient(ellipse 180px 48px at 20% 45%, #edf1e9aa 0%, transparent 75%), radial-gradient(ellipse 150px 65px at 35% 39%, #edf1e988 0%, transparent 75%), radial-gradient(ellipse 210px 52px at 80% 58%, #edf1e999 0%, transparent 75%); animation: dock-cloud-drift 70s linear infinite alternate; }
+.dock-clouds--front { top: 20%; opacity: 0.16; transform: scale(1.2); animation-duration: 48s; animation-direction: alternate-reverse; }
+.dock-sky--cloudy .dock-clouds, .dock-sky--rain .dock-clouds, .dock-sky--snow .dock-clouds { opacity: 0.65; }
+.dock-sky--night .dock-clouds { filter: brightness(0.55); }
+.dock-sky--rain .dock-precipitation { opacity: 0.38; background-image: repeating-linear-gradient(105deg, transparent 0 29px, #d5e9ed88 30px, transparent 32px 55px); background-size: 120px 190px; animation: dock-rain 0.8s linear infinite; }
+.dock-sky--snow .dock-precipitation { opacity: 0.75; background-image: radial-gradient(3px 3px at 15% 20%, #fff 70%, transparent), radial-gradient(2px 2px at 60% 65%, #fff 70%, transparent), radial-gradient(2px 2px at 85% 30%, #fff 70%, transparent); background-size: 160px 180px; animation: dock-snow 8s linear infinite; }
+.dock-sky-shade { background: linear-gradient(180deg, #10201f80, #101c1acc 100%); }
+@keyframes dock-sun-glow { from { box-shadow: 0 0 55px 20px #ffc87a55, 0 0 120px 50px #ffbd6330; } to { box-shadow: 0 0 75px 30px #ffc87a77, 0 0 160px 75px #ffbd6338; } }
+@keyframes dock-moon-glow { from { box-shadow: 0 0 35px 8px #d5e6f33d, inset -12px -4px 0 #bac8cb; } to { box-shadow: 0 0 60px 18px #d5e6f366, inset -12px -4px 0 #bac8cb; } }
+@keyframes dock-stars-twinkle { from { opacity: 0.35; } to { opacity: 0.85; } }
+@keyframes dock-cloud-drift { from { background-position: 0 0; } to { background-position: 350px 0; } }
+@keyframes dock-rain { from { background-position: 0 0; } to { background-position: -50px 190px; } }
+@keyframes dock-snow { from { background-position: 0 0; } to { background-position: 160px 180px; } }
+@media (prefers-reduced-motion: reduce) {
+  .dock-sky *, .dock-sky { animation: none !important; transition: none !important; }
+}
+
+.dock-header,
+.dock-card-heading,
+.dock-section-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dock-header { align-items: flex-end; margin-bottom: 30px; }
+.dock-eyebrow, .dock-live, .dock-card-label, .dock-card-number, .dock-calendar-controls strong {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.dock-eyebrow, .dock-card-label { display: flex; align-items: center; gap: 8px; color: #80cbb8; }
+.dock-eyebrow span, .dock-live span { width: 7px; height: 7px; border-radius: 50%; background: #89d6ad; }
+.dock-header h1 { margin: 10px 0 4px; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.06em; }
+.dock-header h1 span { color: #8ad2b9; }
+.dock-header p, .dock-section-title p { margin: 9px 0 0; color: #95aaa4; font-size: 14px; }
+.dock-live { display: flex; align-items: center; gap: 8px; color: #9ab1aa; white-space: nowrap; }
+.dock-live span { box-shadow: 0 0 12px #89d6ad; }
+
+.dock-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; opacity: 0.7}
+.dock-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 250px;
+  padding: 24px;
+  border: 1px solid #30433e;
+  border-radius: 18px;
+  background: #1b2926;
+}
+.dock-clock { grid-column: span 5; min-height: 350px; background: linear-gradient(125deg, #284b42, #1d3530 70%, #213d36); }
+.dock-weather { grid-column: span 7; background: linear-gradient(135deg, #293e3b, #1b2c2b); }
+.dock-tasks, .dock-today, .dock-next { grid-column: span 4; }
+.dock-card-number { color: #728c84; white-space: nowrap; }
+.dock-time { position: relative; z-index: 1; margin-top: 37px; font-size: clamp(56px, 8vw, 100px); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.07em; }
+.dock-date { position: relative; z-index: 1; margin-top: 13px; font-size: 18px; color: #d7eae1; }
+.dock-clock p { position: relative; z-index: 1; margin: 22px 0 0; font-size: 13px; color: #a7c7b9; }
+.dock-news { position: relative; z-index: 1; margin-top: 30px; padding: 17px 18px 14px; border: 1px solid #ffffff20; border-radius: 12px; background: #102a25a8; text-align: left; }
+.dock-news-heading, .dock-news-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #a7c7b9; font-size: 10px; }
+.dock-news-heading { font-weight: 800; letter-spacing: 0.12em; }
+.dock-news-dot { color: #91d4b8; font-size: 8px; }
+.dock-news-count { color: #a7c7b9; letter-spacing: 0.04em; white-space: nowrap; }
+.dock-news-headline { display: block; margin-top: 12px; color: #f0f8f3; font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.dock-news-headline:hover { color: #b7f0d7; }
+.dock-news-headline span { color: #a3d8c4; }
+.dock-news-message { margin-top: 12px; color: #d3e2da; font-size: 13px; }
+.dock-news-bottom { margin-top: 14px; color: #9dbbb0; }
+.dock-news-controls { display: flex; align-items: center; gap: 5px; }
+.dock-news-controls button { min-width: 28px; padding: 3px 6px; border: 1px solid #ffffff26; border-radius: 6px; background: #ffffff0d; color: #d8ede2; font-size: 11px; cursor: pointer; }
+.dock-news-controls button:hover { background: #ffffff1f; }
+.dock-clock-orbit { position: absolute; width: 260px; height: 260px; right: -25px; bottom: -105px; border: 1px solid #ffffff1a; border-radius: 50%; box-shadow: 0 0 0 36px #ffffff08, 0 0 0 72px #ffffff08; }
+.dock-temperature { margin-top: 24px; font-size: 68px; font-weight: 500; letter-spacing: -0.07em; line-height: 1; }
+.dock-temperature span { font-size: 28px; color: #b7d3c8; }
+.dock-weather-description { margin-top: 7px; font-size: 15px; }
+.dock-weather-range { margin-top: 8px; color: #acc4ba; font-size: 13px; }
+.dock-weather-empty { margin: 32px 0 !important; }
+.dock-weather-switch { display: inline-flex; gap: 3px; margin-top: 18px; padding: 3px; border: 1px solid #49635a; border-radius: 9px; background: #152723; }
+.dock-weather-switch button { padding: 6px 12px; border: 0; border-radius: 6px; background: transparent; color: #b2c7bf; font-size: 12px; cursor: pointer; }
+.dock-weather-switch button[aria-pressed="true"] { background: #41675a; color: #f0fff7; }
+.dock-weather-switch button:hover { color: #fff; }
+.dock-quickfit-frame { display: block; width: 100%; height: 560px; margin-top: 16px; border: 0; border-radius: 10px; background: #a9c8ef; }
+.dock-weather-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
+.dock-text-button { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; color: #a9dec9; font-size: 12px; cursor: pointer; }
+.dock-text-button:hover, .dock-section-title a:hover { color: #e1fff2; }
+.dock-weather-credit { margin: 12px 0 0; color: #8da49c; font-size: 11px; line-height: 1.5; }
+.dock-weather-credit a { color: #a9dec9; }
+.dock-section-title { margin: 26px 0 18px; }
+.dock-section-title h2 { margin: 0; font-size: 23px; letter-spacing: -0.035em; }
+.dock-section-title p { margin-top: 4px; font-size: 12px; line-height: 1.5; }
+.dock-section-title a { flex-shrink: 0; padding-top: 5px; color: #a4d8c6; font-size: 12px; text-decoration: none; }
+.dock-list { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+.dock-list li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #30413c; }
+.dock-list li > div { min-width: 0; }
+.dock-list strong, .dock-list li div > span { display: block; overflow-wrap: anywhere; }
+.dock-list strong { color: #e3eeea; font-size: 13px; font-weight: 600; }
+.dock-list li div > span { margin-top: 4px; color: #96aaa3; font-size: 11px; }
+.dock-list-marker { flex: 0 0 auto; width: 7px; height: 7px; margin-top: 6px; border-radius: 50%; background: #e5b97f; }
+.dock-next .dock-list-marker { background: #9bb9e0; }
+.dock-task-check { flex: 0 0 auto; width: 15px; height: 15px; margin-top: 2px; border: 1px solid #719a8a; border-radius: 5px; }
+.dock-list .dock-more { color: #9eb4ab; font-size: 11px; }
+.dock-empty { margin: 28px 0 0; color: #9aafa7; font-size: 13px; line-height: 1.6; }
+.dock-error { color: #ffc3a9; font-size: 12px; line-height: 1.5; }
+.dock-calendar-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 16px; padding: 18px 22px; border: 1px solid #30433e; border-radius: 14px; background: #192522; }
+.dock-calendar-controls strong { color: #82bca8; }
+.dock-calendar-controls p { margin: 5px 0 0; color: #9aafa7; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.dock-calendar-controls .dock-error { width: 100%; color: #ffc3a9; }
+.dock-calendar-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.dock-calendar-buttons button { padding: 9px 13px; border: 1px solid #49695d; border-radius: 8px; background: #29473c; color: #d7f0e2; font-size: 12px; cursor: pointer; }
+.dock-calendar-buttons button:hover { background: #345b4b; }
+.dock-page button:focus-visible, .dock-page a:focus-visible { outline: 2px solid #b0f3d4; outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .dock-tasks { grid-column: span 12; }
+  .dock-today, .dock-next { grid-column: span 6; }
+}
+@media (max-width: 650px) {
+  .dock-page { padding: 26px 0 50px; }
+  .dock-header { align-items: flex-start; }
+  .dock-live { margin-top: 3px; }
+  .dock-card { padding: 21px; }
+  .dock-clock, .dock-weather, .dock-tasks, .dock-today, .dock-next { grid-column: span 12; }
+  .dock-clock { min-height: 250px; }
+  .dock-time { font-size: clamp(32px, 9vw, 56px); }
+}

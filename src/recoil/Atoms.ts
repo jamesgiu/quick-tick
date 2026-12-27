@@ -22,6 +22,24 @@ export const userInfoAtom = atom<UserInfoResponse>({
     effects_UNSTABLE: [persistAtom],
 });
 
+export const calendarIdAtom = atom<string>({
+    key: "calendarId",
+    default: "",
+    effects_UNSTABLE: [persistAtom],
+});
+
+export const dockLocationAtom = atom<{ latitude: number; longitude: number } | null>({
+    key: "dockLocation",
+    default: null,
+    effects_UNSTABLE: [persistAtom],
+});
+
+export const dockWeatherViewAtom = atom<"forecast" | "quickfit">({
+    key: "dockWeatherView",
+    default: "forecast",
+    effects_UNSTABLE: [persistAtom],
+});
+
 export const timersMapAtom = atom<string | undefined>({
     key: "timersMap",
     default: undefined,

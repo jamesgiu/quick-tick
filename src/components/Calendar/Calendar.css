@@ -1,0 +1,140 @@
+.calendar-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 12px 64px;
+}
+
+.calendar-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.calendar-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #69d6cb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.calendar-page-header h1 {
+  margin: 10px 0 7px;
+  color: #f3f8f7;
+  font-size: clamp(32px, 4vw, 46px);
+  letter-spacing: -0.04em;
+}
+
+.calendar-page-header p,
+.calendar-settings p,
+.calendar-empty p {
+  margin: 0;
+  color: #aab9b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.calendar-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.calendar-settings {
+  margin-bottom: 18px;
+  padding: 20px;
+  border: 1px solid #3a5553;
+  border-radius: 14px;
+  background: #202e30;
+}
+
+.calendar-settings h2,
+.calendar-empty h2 {
+  margin: 0 0 6px;
+  color: #edf9f7;
+  font-size: 18px;
+}
+
+.calendar-settings-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+
+.calendar-id-input {
+  flex: 1 1 280px;
+}
+
+.calendar-help a {
+  color: #75d8d1;
+  text-decoration: underline;
+}
+
+.calendar-notice {
+  margin-bottom: 18px;
+}
+
+.calendar-current {
+  overflow-wrap: anywhere;
+  margin: 0 0 10px;
+  color: #aab9b8;
+  font-size: 13px;
+}
+
+.calendar-frame-container {
+  overflow: auto;
+  border: 1px solid #46615d;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgb(0 0 0 / 15%);
+}
+
+.calendar-frame {
+  display: block;
+  width: 100%;
+  min-width: 500px;
+  height: max(650px, 75vh);
+  border: 0;
+  background: #fff;
+}
+
+.calendar-empty {
+  padding: 70px 20px;
+  border: 1px dashed #46615d;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.calendar-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: #254c48;
+  color: #75d8d1;
+}
+
+@media (max-width: 700px) {
+  .calendar-page {
+    padding: 24px 0 48px;
+  }
+
+  .calendar-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calendar-frame {
+    height: 650px;
+  }
+}
