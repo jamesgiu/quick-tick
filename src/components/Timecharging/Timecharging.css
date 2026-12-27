@@ -1,18 +1,529 @@
-.timecharging tbody .mantine-Chip-root {
-  float: left;
-  text-align: left;
-}
-
-.timecharging td,
-.timecharging tr {
-  border-style: solid;
-  border-width: 0.1px;
-  border-color: grey;
-}
-
 .timecharging {
-  width: 90%;
-  margin: auto;
-  overflow-x: auto;
+  --charge-ink: #203331;
+  --charge-muted: #74827d;
+  --charge-green: #147c65;
+
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 38px 28px 80px;
+  color: var(--charge-ink);
+}
+
+.timecharging button {
+  font-family: inherit;
+}
+
+.timecharging button:focus-visible {
+  outline: 3px solid #78cbb2;
+  outline-offset: 3px;
+}
+
+.charge-header,
+.charge-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.charge-header {
+  margin-bottom: 30px;
+}
+
+.charge-eyebrow,
+.charge-kicker,
+.charge-overview__label {
+  color: var(--charge-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.charge-eyebrow,
+.charge-overview__label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.charge-header h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(36px, 4vw, 52px);
+  letter-spacing: -0.05em;
+}
+
+.charge-header p,
+.charge-section-heading p {
+  margin: 0;
+  color: var(--charge-muted);
+  font-size: 14px;
+}
+
+.charge-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border: 1px solid #dfeae5;
+  border-radius: 10px;
+  background: #fff;
+  color: #61736b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.charge-reset:hover {
+  border-color: #9acbb9;
+  color: var(--charge-green);
+}
+
+.charge-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 32px;
+  overflow: hidden;
+  position: relative;
+  padding: 32px 36px;
+  border: 1px solid #d5ece1;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #eaf8ed 0%, #f5fbef 64%, #fff8df 100%);
+}
+
+.charge-overview::after {
+  position: absolute;
+  top: -75px;
+  right: 160px;
+  width: 220px;
+  height: 220px;
+  border: 38px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.charge-overview__main,
+.charge-overview__stats {
+  position: relative;
+  z-index: 1;
+}
+
+.charge-overview__main h2 {
+  margin: 16px 0 6px;
+  font-size: 27px;
+  letter-spacing: -0.035em;
+}
+
+.charge-overview__main p {
+  margin: 0 0 28px;
+  color: #687f71;
+  font-size: 14px;
+}
+
+.charge-goal-label,
+.charge-card__progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: #536d60;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.charge-goal-label strong {
+  color: #267c61;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.charge-goal-label small {
+  color: #91a79b;
+  font-size: 12px;
+}
+
+.charge-progress {
+  overflow: hidden;
+  height: 7px;
+  border-radius: 20px;
+  background: #eaf0ed;
+}
+
+.charge-progress span {
+  display: block;
   height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #39b994, #91d97e);
+  transition: width 0.6s ease;
+}
+
+.charge-progress--overview {
+  height: 9px;
+  background: #d3ead9;
+}
+
+.charge-goal-note {
+  margin-top: 10px;
+  color: #6b927a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.charge-overview__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-content: center;
+}
+
+.charge-overview__stats > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 17px 13px;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 58%);
+  color: #2e9a79;
+}
+
+.charge-overview__stats span {
+  color: #7a9988;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.charge-overview__stats strong {
+  color: #264b3b;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.charge-overview__stats small {
+  color: #8ca497;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.charge-days-section,
+.charge-timers {
+  margin-top: 38px;
+}
+
+.charge-section-heading {
+  margin-bottom: 16px;
+}
+
+.charge-section-heading h2 {
+  margin: 5px 0 0;
+  font-size: 23px;
+  letter-spacing: -0.035em;
+}
+
+.charge-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.charge-day {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid #e8efeb;
+  border-radius: 13px;
+  background: #fff;
+  color: #70827a;
+  text-align: left;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.charge-day:hover {
+  transform: translateY(-2px);
+  border-color: #9bd5bb;
+}
+
+.charge-day.is-selected {
+  border-color: #49b48d;
+  background: #ecfaf2;
+  box-shadow: 0 4px 14px rgb(46 153 113 / 10%);
+  color: #197655;
+}
+
+.charge-day span {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.charge-day strong {
+  color: #52665c;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.charge-day i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e2eae5;
+}
+
+.charge-day i.has-time {
+  background: #52be8f;
+}
+
+.charge-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 16px;
+}
+
+.charge-card {
+  padding: 22px;
+  border: 1px solid #e5eee8;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 5px 22px rgb(39 79 56 / 4%);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.charge-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgb(39 79 56 / 8%);
+}
+
+.charge-card--running {
+  border-color: #91d8b7;
+  box-shadow: 0 6px 25px rgb(57 169 116 / 12%);
+}
+
+.charge-card__top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.charge-card__icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: #eaf8ee;
+  color: #3ba87c;
+}
+
+.charge-card__heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.charge-card__heading h3 {
+  overflow: hidden;
+  margin: 0 0 2px;
+  color: #293d34;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charge-card__status {
+  color: #a0afa6;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.charge-status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cdd9d1;
+  vertical-align: middle;
+}
+
+.charge-card--running .charge-status-dot {
+  background: #37c78a;
+  box-shadow: 0 0 0 4px rgb(55 199 138 / 12%);
+  animation: charge-pulse 1.8s infinite;
+}
+
+.charge-card--running .charge-card__status {
+  color: #45a77f;
+}
+
+.charge-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #eaf8ee;
+  color: #238762;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.charge-toggle:hover {
+  background: #d9f3e2;
+}
+
+.charge-toggle--pause {
+  background: #238b6b;
+  color: #fff;
+}
+
+.charge-toggle--pause:hover {
+  background: #176f54;
+}
+
+.charge-card__time {
+  margin-top: 26px;
+  color: #263d32;
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.charge-card__encouragement {
+  min-height: 18px;
+  margin: 9px 0 25px;
+  color: #94a49a;
+  font-size: 12px;
+}
+
+.charge-card__progress-label {
+  margin-bottom: 8px;
+  color: #92a299;
+  font-size: 11px;
+}
+
+.charge-card__progress-label strong {
+  color: #638171;
+}
+
+.charge-milestones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.charge-milestone {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f3f6f4;
+  color: #a7b5ab;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.charge-milestone.is-earned {
+  background: #e8f8ed;
+  color: #26936b;
+}
+
+.charge-empty {
+  padding: 45px 20px;
+  border: 1px dashed #cfe2d7;
+  border-radius: 16px;
+  background: #f9fcfa;
+  color: #72aa8c;
+  text-align: center;
+}
+
+.charge-empty h3 {
+  margin: 9px 0 4px;
+  color: #405c4c;
+}
+
+.charge-empty p {
+  margin: 0;
+  color: #91a49a;
+  font-size: 13px;
+}
+
+.charge-header h1 span {
+  color: #1a9679;
+}
+
+.charge-overview__main h2 span {
+  color: #ec9a52;
+}
+
+@keyframes charge-pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgb(55 199 138 / 0%);
+  }
+}
+
+@media (max-width: 800px) {
+  .timecharging {
+    padding: 28px 12px 60px;
+  }
+
+  .charge-overview {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 26px;
+  }
+
+  .charge-overview__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .charge-days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .charge-header,
+  .charge-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .charge-header h1 {
+    font-size: 38px;
+  }
+
+  .charge-days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charge-card__time {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charge-card--running .charge-status-dot {
+    animation: none;
+  }
+
+  .charge-day,
+  .charge-card,
+  .charge-progress span {
+    transition: none;
+  }
 }

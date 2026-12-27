@@ -9,8 +9,8 @@ import {
     IconClock,
     IconConfetti,
     IconExclamationMark,
-    IconExternalLink,
     IconInfoCircle,
+    IconLayoutDashboard,
     IconPlaylistAdd,
     IconTimeline,
     IconUrgent,
@@ -59,7 +59,12 @@ export const getNavbarLinks = (
 ): JSX.Element => {
     return (
         <Stack className={"navbar-link-stack"} align={"stretch"}>
-            <Accordion className="nav-accordion" value={"my-tasks-filters"} chevron={null}>
+            <Link to={QuickTickPage.DOCK} onClick={onClickCallback}>
+                <Button leftIcon={<IconLayoutDashboard />} variant="subtle" size={mobile ? "xl" : "sm"}>
+                    Dock
+                </Button>
+            </Link>
+            <Accordion className="nav-accordion" defaultValue={"my-tasks-filters"} chevron={null}>
                 <Accordion.Item value="my-tasks-filters">
                     <Accordion.Control>
                         <Link to={QuickTickPage.MY_TASKS} onClick={onClickCallback}>
@@ -130,7 +135,7 @@ export const getNavbarLinks = (
                     )}
                 </Accordion.Item>
             </Accordion>
-            <Accordion className="nav-accordion" value="by-list" chevron={null}>
+            <Accordion className="nav-accordion" defaultValue="by-list" chevron={null}>
                 <Accordion.Item value="by-list">
                     <Accordion.Control>
                         <Button leftIcon={<IconChecklist />} variant="subtle" size={mobile ? "xl" : "sm"}>
@@ -140,7 +145,7 @@ export const getNavbarLinks = (
                     <Accordion.Panel>{getTaskListButtons(taskListMap, mobile, onClickCallback)}</Accordion.Panel>
                 </Accordion.Item>
             </Accordion>
-            <Accordion className="nav-accordion" value="create-new" chevron={null}>
+            <Accordion className="nav-accordion" defaultValue="create-new" chevron={null}>
                 <Accordion.Item value="create-new">
                     <Accordion.Control>
                         <Button leftIcon={<IconPlaylistAdd />} variant="subtle" size={mobile ? "xl" : "sm"}>
@@ -158,20 +163,11 @@ export const getNavbarLinks = (
                     About
                 </Button>
             </Link>
-            <Button
-                leftIcon={<IconCalendar />}
-                variant="subtle"
-                size={mobile ? "xl" : "sm"}
-                onClick={(): void => {
-                    window.open(
-                        "https://calendar.google.com/calendar/",
-                        "_blank",
-                        "popup=true, width=1200, height=1200"
-                    );
-                }}
-            >
-                Calendar <IconExternalLink size={16} />
-            </Button>
+            <Link to={QuickTickPage.CALENDAR} onClick={onClickCallback}>
+                <Button leftIcon={<IconCalendar />} variant="subtle" size={mobile ? "xl" : "sm"}>
+                    Calendar
+                </Button>
+            </Link>
             <Link to={QuickTickPage.TIMECHARGING} onClick={onClickCallback}>
                 <Button leftIcon={<IconClock />} variant="subtle" size={mobile ? "xl" : "sm"}>
                     Timecharging

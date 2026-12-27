@@ -22,9 +22,38 @@ export const userInfoAtom = atom<UserInfoResponse>({
     effects_UNSTABLE: [persistAtom],
 });
 
+export const calendarIdAtom = atom<string>({
+    key: "calendarId",
+    default: "",
+    effects_UNSTABLE: [persistAtom],
+});
+
+export const dockLocationAtom = atom<{ latitude: number; longitude: number } | null>({
+    key: "dockLocation",
+    default: null,
+    effects_UNSTABLE: [persistAtom],
+});
+
+export const dockWeatherViewAtom = atom<"forecast" | "quickfit">({
+    key: "dockWeatherView",
+    default: "forecast",
+    effects_UNSTABLE: [persistAtom],
+});
+
 export const timersMapAtom = atom<string | undefined>({
     key: "timersMap",
     default: undefined,
+    effects_UNSTABLE: [persistAtom],
+});
+
+export interface RunningTimer {
+    startedAt: number;
+    baseSeconds: number;
+}
+
+export const runningTimersAtom = atom<Record<string, RunningTimer>>({
+    key: "runningTimers",
+    default: {},
     effects_UNSTABLE: [persistAtom],
 });
 
@@ -88,4 +117,9 @@ export const taskNumbersAtom = atom<TaskNumbers>({
 export const forceRefreshAtom = atom<boolean>({
     key: "forceRefresh",
     default: false,
+});
+
+export const taskCelebrationAtom = atom<number>({
+    key: "taskCelebration",
+    default: 0,
 });
