@@ -8,6 +8,7 @@
 .ambient-pause:hover { background: #365747; }
 .ambient-art { position: relative; overflow: hidden; height: clamp(240px, 30vw, 400px); border: 1px solid #ffffff24; border-radius: 12px; background: #234943; }
 .ambient-art svg { display: block; width: 100%; height: 100%; }
+.ambient-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ambient-art-label { position: absolute; bottom: 18px; left: 18px; padding: 10px 14px; border: 1px solid #ffffff33; border-radius: 9px; background: #122a28d9; color: #effaf2; }
 .ambient-art-label span, .ambient-art-label strong { display: block; }
 .ambient-art-label span { color: #a7d6bf; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
